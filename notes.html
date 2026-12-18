@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+   <title>my note</title> 
+    <style>
+    body{
+      background: black; color: white;
+      text-align: center; margin-top: 80px;
+    }
+   h2{margin-bottom: 20px;} 
+  .noteInput{
+    width: 250px; padding: 12px;
+    border: none; border-radius: 10px;
+    text-align: center; font-size: 16px;
+   } 
+   .addBtn{
+     padding: 12px 25px; margin-top: 10px;
+     border: none; border-radius: 10px;
+     background:#3b82f6 ; color: white;
+     font-size: 16px; font-weight: bold;
+     cursor:pointer; margin-bottom: 20px;
+   }   
+   .notesList{
+     margin:0 auto ;
+     width:300px; margin-top:10px ;
+   }
+  .noteItem{
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: flat;
+  justify-content: space-between;
+  align-items: center;  
+   } 
+ .deleteBtn{
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+ }     
+  </style>
+  </head>
+  <body>
+    
+    <h2>مفكرتي</h2>
+    <input type="text" class="noteInput" placeholder="اكتب ملاحظة">
+    <button class="addBtn">اضافة</button>
+    <div class="notesList"></div>
+    <script>
+      let noteInput=document.querySelector('.noteInput');
+      let addBtn=document.querySelector('.addBtn');
+      let notesList=document.querySelector('.notesList');
+      let notes = JSON.parse(localStorage.getItem('notes')) || [];
+      function showNotes(){
+        notesList.innerHTML="";
+        notes.forEach((note, index)=>{
+        let div=document.createElement('div');
+          div.className='noteItem';
+          
+          let p=document.createElement('p');
+          p.className='noteItem';
+          p.innerText=note;
+          notesList.appendChild(p);
+
+          let btn=document.createElement('button');
+          btn.className='deleteBtn';
+          btn.innerText='x';
+
+          btn.addEventListener('click',()=>{
+           notes.splice(index,1);
+            localStorage.setItem('notes',JSON.stringify(notes));
+            showNotes();
+          });
+          div.appendChild(p);
+          div.appendChild(btn);
+          notesList.appendChild(div);
+        });
+      } 
+      addBtn.addEventListener('click',()=>{
+        let text=noteInput.value.trim();
+        if(text=== ''){
+          return;
+        }
+        notes.push(text);
+        localStorage.setItem('notes',JSON.stringify(notes));
+        noteInput.value='';
+        showNotes();
+      });
+    </script>
+  </body>
+</html>
